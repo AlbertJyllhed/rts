@@ -3,6 +3,7 @@ class_name ConstructionManager
 
 @onready var timer : Timer = $Timer
 
+@export var unit_manager : UnitManager
 @export var resource_manager : ResourceManager
 
 var resources : Dictionary
@@ -15,6 +16,10 @@ func _ready() -> void:
 
 
 func on_construct_object(item : BuildingItem, position : Vector2):
+	if not unit_manager.can_spawn_unit(item):
+		print("cannot spawn %s, limit reached" % item.name)
+		return
+	
 	var to_pay = check_resources(item)
 	if to_pay.is_empty():
 		print("not enough resources")
@@ -22,12 +27,12 @@ func on_construct_object(item : BuildingItem, position : Vector2):
 	
 	pay_resources(to_pay)
 	
-	var dict = {
+	var to_spawn = {
 		"scene" : item.scene,
 		"position" : position,
 		"spawn_delay" : 10.0
 	}
-	spawn_queue.append(dict)
+	spawn_queue.append(to_spawn)
 	if not timer.is_stopped():
 		return
 	
@@ -75,4 +80,4 @@ func spawn_object(scene : PackedScene, position : Vector2):
 	instance.global_position = position
 	
 	var workers = get_tree().get_node_count_in_group("unit")
-	GameManager.update_unit_limit.emit("Worker", workers)
+	GameManager.update_unit_limit.emit("worker", workers, 0)

@@ -27,7 +27,8 @@ tilemap = NodePath("../TileMapLayer")
 
 [node name="PriorityManager" parent="." instance=ExtResource("1_cqk80")]
 
-[node name="ConstructionManager" parent="." node_paths=PackedStringArray("resource_manager") instance=ExtResource("3_tdmih")]
+[node name="ConstructionManager" parent="." node_paths=PackedStringArray("unit_manager", "resource_manager") instance=ExtResource("3_tdmih")]
+unit_manager = NodePath("../UnitManager")
 resource_manager = NodePath("../ResourceManager")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." groups=["canvas_layer"]]
