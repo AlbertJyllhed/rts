@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmu4nddovxe8h"]
+
+[ext_resource type="Script" path="res://scripts/priority_click_event.gd" id="1_f0axd"]
+
+[node name="PriorityClickEvent" type="Node"]
+script = ExtResource("1_f0axd")

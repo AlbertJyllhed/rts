@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjccgbx2ltmwg"]
+
+[ext_resource type="Texture2D" uid="uid://ccgmronyyqmcj" path="res://sprites/atlas_textures/crate.tres" id="1_jibkq"]
+[ext_resource type="Script" path="res://scripts/building_placer.gd" id="1_o10uy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_su1bx"]
+size = Vector2(14, 14)
+
+[node name="BuildingPlacer" type="Sprite2D"]
+z_index = 10
+texture_filter = 1
+texture = ExtResource("1_jibkq")
+script = ExtResource("1_o10uy")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_su1bx")

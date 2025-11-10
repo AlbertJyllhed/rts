@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3 uid="uid://di1x02vi4gjmb"]
+
+[ext_resource type="Script" path="res://scripts/build_ui.gd" id="1_fekbd"]
+[ext_resource type="Texture2D" uid="uid://d0qrgfmi1frrb" path="res://sprites/The Roguelike 1-13-13.png" id="1_fvlnb"]
+[ext_resource type="PackedScene" uid="uid://cxobxy8qwu6fb" path="res://ui/tex_button.tscn" id="2_8ouk6"]
+[ext_resource type="Script" path="res://components/resources/building_item.gd" id="2_dv16l"]
+[ext_resource type="Resource" uid="uid://t4pmbypuqvcj" path="res://components/resources/buildings/house.tres" id="3_qmv0v"]
+[ext_resource type="Resource" uid="uid://jfbniti1iqrw" path="res://components/resources/buildings/cave.tres" id="4_m6055"]
+[ext_resource type="Resource" uid="uid://bqcijbol37nua" path="res://components/resources/buildings/field.tres" id="5_kb4yo"]
+[ext_resource type="Resource" uid="uid://cd4xo1gomox3r" path="res://components/resources/buildings/fireplace.tres" id="6_w0ulh"]
+[ext_resource type="Resource" uid="uid://bkwaceqesnrfd" path="res://components/resources/buildings/crate.tres" id="7_0ntv2"]
+[ext_resource type="Resource" uid="uid://0yi5a0lu73mo" path="res://components/resources/buildings/idol.tres" id="8_kqnwh"]
+
+[node name="BuildUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_fekbd")
+building_items = Array[ExtResource("2_dv16l")]([ExtResource("3_qmv0v"), ExtResource("4_m6055"), ExtResource("5_kb4yo"), ExtResource("6_w0ulh"), ExtResource("7_0ntv2"), ExtResource("8_kqnwh")])
+
+[node name="BuildButton" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
+texture = ExtResource("1_fvlnb")
+region_rect = Rect2(656, 0, 16, 16)
+
+[node name="CenterContainer" type="CenterContainer" parent="BuildButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TexButton" parent="BuildButton/CenterContainer" instance=ExtResource("2_8ouk6")]
+layout_mode = 2
+
+[node name="Menu" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -24.0
+offset_right = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_fvlnb")
+region_rect = Rect2(656, 0, 16, 16)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+alignment = 1
+
+[connection signal="clicked" from="BuildButton/CenterContainer/TexButton" to="." method="_on_tex_button_clicked"]

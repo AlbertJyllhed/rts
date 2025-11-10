@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvkk1ui2tgbcg"]
+
+[ext_resource type="Texture2D" uid="uid://d0qrgfmi1frrb" path="res://sprites/The Roguelike 1-13-13.png" id="1_f6sbw"]
+[ext_resource type="FontFile" uid="uid://8oaou3538w2s" path="res://fonts/m3x6.ttf" id="2_6c5xy"]
+[ext_resource type="Script" path="res://scripts/resource_slot.gd" id="2_v2wqx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okvi7"]
+atlas = ExtResource("1_f6sbw")
+region = Rect2(656, 0, 16, 16)
+
+[node name="ResourceSlot" type="TextureRect"]
+texture_filter = 1
+texture = SubResource("AtlasTexture_okvi7")
+script = ExtResource("2_v2wqx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(8, 8)
+scale = Vector2(0.5, 0.5)
+region_rect = Rect2(656, 576, 80, 64)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_6c5xy")
+text = "25"
+horizontal_alignment = 1
+vertical_alignment = 2

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://rbqhniv4whjj"]
+
+[ext_resource type="Script" path="res://components/resources/item.gd" id="1_dpfni"]
+[ext_resource type="Texture2D" uid="uid://qkaws5ed6jp6" path="res://sprites/atlas_textures/gold_texture.tres" id="2_e0svv"]
+
+[resource]
+script = ExtResource("1_dpfni")
+name = "gold"
+texture = ExtResource("2_e0svv")

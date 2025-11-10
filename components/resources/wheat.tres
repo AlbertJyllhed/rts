@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bsqlw3bpuvcl4"]
+
+[ext_resource type="Script" path="res://components/resources/item.gd" id="1_lb5c2"]
+[ext_resource type="Texture2D" uid="uid://cs7uyjye7jc65" path="res://sprites/atlas_textures/wheat_texture.tres" id="2_pufvv"]
+
+[resource]
+script = ExtResource("1_lb5c2")
+name = "food"
+texture = ExtResource("2_pufvv")

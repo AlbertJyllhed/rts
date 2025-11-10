@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcwt3pyllt7gs"]
+
+[ext_resource type="Script" path="res://scripts/constructables_click_event.gd" id="1_i7awu"]
+
+[node name="ConstructablesClickEvent" type="Node"]
+script = ExtResource("1_i7awu")

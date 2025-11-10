@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://bsax7vneaobs0"]
+
+[ext_resource type="Texture2D" uid="uid://d0qrgfmi1frrb" path="res://sprites/The Roguelike 1-13-13.png" id="1_b1yo5"]
+
+[resource]
+atlas = ExtResource("1_b1yo5")
+region = Rect2(656, 592, 16, 16)

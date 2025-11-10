@@ -1,0 +1,56 @@
+[gd_scene load_steps=13 format=3 uid="uid://cuf4clfuwqc5m"]
+
+[ext_resource type="Texture2D" uid="uid://d0qrgfmi1frrb" path="res://sprites/The Roguelike 1-13-13.png" id="1_il886"]
+[ext_resource type="Script" path="res://scripts/unit.gd" id="1_phl20"]
+[ext_resource type="PackedScene" uid="uid://dboxxpp1g54ny" path="res://components/states/state_machine.tscn" id="2_bs723"]
+[ext_resource type="PackedScene" uid="uid://tmncfa52eswu" path="res://components/health_component.tscn" id="2_sf7g8"]
+[ext_resource type="PackedScene" uid="uid://dkivsq7o1rc42" path="res://components/hitbox.tscn" id="3_4y312"]
+[ext_resource type="PackedScene" uid="uid://ble1kxwgl3ja6" path="res://components/states/idle.tscn" id="3_pis54"]
+[ext_resource type="PackedScene" uid="uid://besb5i1chh2ns" path="res://components/hurtbox.tscn" id="4_32s0h"]
+[ext_resource type="PackedScene" uid="uid://d0d8f2nwgib0e" path="res://components/states/gather.tscn" id="4_px1sn"]
+[ext_resource type="PackedScene" uid="uid://dx1lf872dokse" path="res://components/states/wander.tscn" id="4_xoj66"]
+[ext_resource type="PackedScene" uid="uid://cnyd4niwyp5d6" path="res://components/states/return.tscn" id="6_6o3fx"]
+[ext_resource type="PackedScene" uid="uid://d0phx0uwlq47y" path="res://components/pickup_area.tscn" id="6_418b5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cdfn7"]
+radius = 4.0
+
+[node name="Unit" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_phl20")
+
+[node name="StateMachine" parent="." node_paths=PackedStringArray("timer", "hitbox", "pickup_area") instance=ExtResource("2_bs723")]
+timer = NodePath("../Timer")
+hitbox = NodePath("../Hitbox")
+pickup_area = NodePath("../PickupArea")
+
+[node name="Idle" parent="StateMachine" instance=ExtResource("3_pis54")]
+
+[node name="Wander" parent="StateMachine" instance=ExtResource("4_xoj66")]
+
+[node name="Gather" parent="StateMachine" instance=ExtResource("4_px1sn")]
+
+[node name="Return" parent="StateMachine" instance=ExtResource("6_6o3fx")]
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_sf7g8")]
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_il886")
+hframes = 5
+region_enabled = true
+region_rect = Rect2(656, 528, 80, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cdfn7")
+
+[node name="Hitbox" parent="." instance=ExtResource("3_4y312")]
+
+[node name="Hurtbox" parent="." instance=ExtResource("4_32s0h")]
+
+[node name="PickupArea" parent="." instance=ExtResource("6_418b5")]

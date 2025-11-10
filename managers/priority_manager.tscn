@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://pjl2tu8vsawn"]
+
+[ext_resource type="Script" path="res://scripts/priority_manager.gd" id="1_trdlj"]
+
+[node name="PriorityManager" type="Node"]
+script = ExtResource("1_trdlj")

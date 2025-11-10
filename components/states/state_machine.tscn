@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dboxxpp1g54ny"]
+
+[ext_resource type="Script" path="res://scripts/state_machine.gd" id="1_7hyrp"]
+
+[node name="StateMachine" type="Node"]
+script = ExtResource("1_7hyrp")

@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3 uid="uid://clj3f8fsl42xf"]
+
+[ext_resource type="Texture2D" uid="uid://d0qrgfmi1frrb" path="res://sprites/The Roguelike 1-13-13.png" id="1_pk6ot"]
+[ext_resource type="Script" path="res://scripts/construct_ui.gd" id="2_8hsst"]
+[ext_resource type="PackedScene" uid="uid://cxobxy8qwu6fb" path="res://ui/tex_button.tscn" id="3_0t4a0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ek4c"]
+atlas = ExtResource("1_pk6ot")
+region = Rect2(1104, 640, 16, 16)
+
+[node name="ConstructUI" type="NinePatchRect"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -36.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_pk6ot")
+region_rect = Rect2(656, 0, 16, 16)
+script = ExtResource("2_8hsst")
+
+[node name="CloseButton" parent="." instance=ExtResource("3_0t4a0")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -18.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 18.0
+grow_horizontal = 0
+grow_vertical = 1
+texture = SubResource("AtlasTexture_2ek4c")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer"]
+layout_mode = 2
+mouse_filter = 2
+columns = 4
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="clicked" from="CloseButton" to="." method="_on_close_button_clicked"]

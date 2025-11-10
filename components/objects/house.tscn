@@ -1,0 +1,35 @@
+[gd_scene load_steps=13 format=3 uid="uid://ddcfoxea7krpy"]
+
+[ext_resource type="PackedScene" uid="uid://bcb6kkiuoorgg" path="res://components/objects/object.tscn" id="1_6pf1n"]
+[ext_resource type="PackedScene" uid="uid://dcwt3pyllt7gs" path="res://components/click_events/constructables_click_event.tscn" id="2_cuevp"]
+[ext_resource type="PackedScene" uid="uid://7s05dnlr1mn7" path="res://components/dropoff_area.tscn" id="2_g6gqh"]
+[ext_resource type="Script" path="res://components/resources/building_item.gd" id="3_bu4ja"]
+[ext_resource type="Script" path="res://components/resources/item.gd" id="3_bupva"]
+[ext_resource type="Resource" uid="uid://buelcqokc3mnu" path="res://components/resources/wood.tres" id="4_lgof5"]
+[ext_resource type="Resource" uid="uid://ov0r5widmw1h" path="res://components/resources/constructibles/worker.tres" id="4_pqkcm"]
+[ext_resource type="Resource" uid="uid://cmjvaygdcu2r6" path="res://components/resources/stone.tres" id="5_31ypj"]
+[ext_resource type="Resource" uid="uid://rbqhniv4whjj" path="res://components/resources/gold.tres" id="6_g861w"]
+[ext_resource type="Resource" uid="uid://bgucnmkimxgel" path="res://components/resources/food.tres" id="7_dg5vx"]
+[ext_resource type="Resource" uid="uid://bsqlw3bpuvcl4" path="res://components/resources/wheat.tres" id="11_5romk"]
+[ext_resource type="PackedScene" uid="uid://b1nvj4w86k0gp" path="res://components/worker_limit_upgrade_component.tscn" id="12_cfs7f"]
+
+[node name="House" instance=ExtResource("1_6pf1n")]
+object_group = "buildings"
+
+[node name="SpriteSwayComponent" parent="." index="1"]
+hframes = 2
+vframes = 1
+region_rect = Rect2(656, 288, 32, 16)
+
+[node name="ConstructablesClickEvent" parent="ClickHandlerComponent" index="0" instance=ExtResource("2_cuevp")]
+spawnables = Array[ExtResource("3_bu4ja")]([ExtResource("4_pqkcm")])
+
+[node name="DropoffArea" parent="." index="5" instance=ExtResource("2_g6gqh")]
+accepted_resources = Array[ExtResource("3_bupva")]([ExtResource("4_lgof5"), ExtResource("5_31ypj"), ExtResource("6_g861w"), ExtResource("7_dg5vx"), ExtResource("11_5romk")])
+
+[node name="Hurtbox" parent="." index="7"]
+collision_layer = 4
+collision_mask = 8
+
+[node name="WorkerLimitUpgradeComponent" parent="." index="8" node_paths=PackedStringArray("health_component") instance=ExtResource("12_cfs7f")]
+health_component = NodePath("../HealthComponent")

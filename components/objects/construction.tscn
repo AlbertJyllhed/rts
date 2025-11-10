@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://b388l3h6348bj"]
+
+[ext_resource type="PackedScene" uid="uid://bcb6kkiuoorgg" path="res://components/objects/object.tscn" id="1_gtk3m"]
+[ext_resource type="Script" path="res://scripts/construction.gd" id="2_xq71w"]
+[ext_resource type="PackedScene" uid="uid://de1tq25bs0y0i" path="res://components/spawn_component.tscn" id="3_he1g6"]
+[ext_resource type="PackedScene" uid="uid://dmu4nddovxe8h" path="res://components/click_events/priority_click_event.tscn" id="4_53qdy"]
+
+[node name="Construction" instance=ExtResource("1_gtk3m")]
+script = ExtResource("2_xq71w")
+object_group = "construction"
+
+[node name="SpawnComponent" parent="." index="0" node_paths=PackedStringArray("health_component") instance=ExtResource("3_he1g6")]
+health_component = NodePath("../HealthComponent")
+
+[node name="HealthComponent" parent="." index="1"]
+max_health = 12
+
+[node name="SpriteSwayComponent" parent="." index="2"]
+hframes = 1
+vframes = 1
+region_rect = Rect2(656, 352, 16, 16)
+
+[node name="PriorityClickEvent" parent="ClickHandlerComponent" index="0" instance=ExtResource("4_53qdy")]

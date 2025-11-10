@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://7s05dnlr1mn7"]
+
+[ext_resource type="Script" path="res://scripts/dropoff_area.gd" id="1_lieij"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cx0mn"]
+size = Vector2(16, 16)
+
+[node name="DropoffArea" type="Area2D"]
+collision_layer = 128
+collision_mask = 32
+script = ExtResource("1_lieij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cx0mn")
+debug_color = Color(0.883288, 0.000324016, 0.813856, 0.42)

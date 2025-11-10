@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingItem" load_steps=4 format=3 uid="uid://t4pmbypuqvcj"]
+
+[ext_resource type="Script" path="res://components/resources/building_item.gd" id="1_b4v7u"]
+[ext_resource type="PackedScene" uid="uid://ddcfoxea7krpy" path="res://components/objects/house.tscn" id="1_nlhky"]
+[ext_resource type="Texture2D" uid="uid://boovj3c1cy7x1" path="res://sprites/atlas_textures/house.tres" id="2_1vdho"]
+
+[resource]
+script = ExtResource("1_b4v7u")
+scene = ExtResource("1_nlhky")
+cost = {
+"food": 0,
+"gold": 0,
+"stone": 0,
+"wood": 10
+}
+name = "House"
+texture = ExtResource("2_1vdho")

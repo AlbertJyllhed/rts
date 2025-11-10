@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3 uid="uid://bcb6kkiuoorgg"]
+
+[ext_resource type="Texture2D" uid="uid://d0qrgfmi1frrb" path="res://sprites/The Roguelike 1-13-13.png" id="1_6282p"]
+[ext_resource type="PackedScene" uid="uid://dwtxugtcu51y1" path="res://components/sprite_sway_component.tscn" id="2_nilwb"]
+[ext_resource type="Script" path="res://scripts/game_object.gd" id="2_qn4f1"]
+[ext_resource type="PackedScene" uid="uid://tmncfa52eswu" path="res://components/health_component.tscn" id="2_wjy07"]
+[ext_resource type="PackedScene" uid="uid://p7gi0bx742rv" path="res://components/click_handler_component.tscn" id="5_e7al8"]
+[ext_resource type="PackedScene" uid="uid://besb5i1chh2ns" path="res://components/hurtbox.tscn" id="5_ifafa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ln2e1"]
+atlas = ExtResource("1_6282p")
+region = Rect2(704, 640, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8d54a"]
+size = Vector2(10, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hq6nm"]
+
+[node name="Object" type="StaticBody2D"]
+script = ExtResource("2_qn4f1")
+object_group = "trees"
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_wjy07")]
+
+[node name="SpriteSwayComponent" parent="." instance=ExtResource("2_nilwb")]
+texture_filter = 1
+texture = ExtResource("1_6282p")
+hframes = 5
+vframes = 2
+region_enabled = true
+region_rect = Rect2(656, 48, 80, 32)
+
+[node name="NoticeSprite" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -16)
+texture = SubResource("AtlasTexture_ln2e1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8d54a")
+
+[node name="ClickHandlerComponent" parent="." node_paths=PackedStringArray("area") instance=ExtResource("5_e7al8")]
+area = NodePath("../Area2D")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_hq6nm")
+
+[node name="Hurtbox" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("5_ifafa")]
+collision_layer = 16
+collision_mask = 2
+health_component = NodePath("../HealthComponent")

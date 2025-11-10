@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingItem" load_steps=4 format=3 uid="uid://jfbniti1iqrw"]
+
+[ext_resource type="PackedScene" uid="uid://d0sh5qoh3x74" path="res://components/objects/cave.tscn" id="1_25i6f"]
+[ext_resource type="Script" path="res://components/resources/building_item.gd" id="1_qi06v"]
+[ext_resource type="Texture2D" uid="uid://bc4kub6vve76c" path="res://sprites/atlas_textures/cave.tres" id="2_3rkyj"]
+
+[resource]
+script = ExtResource("1_qi06v")
+scene = ExtResource("1_25i6f")
+cost = {
+"food": 0,
+"gold": 0,
+"stone": 10,
+"wood": 0
+}
+name = "Cave"
+texture = ExtResource("2_3rkyj")

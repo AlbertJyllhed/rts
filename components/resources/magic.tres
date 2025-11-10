@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dwvotlcr3fxi7"]
+
+[ext_resource type="Script" path="res://components/resources/item.gd" id="1_2tiq5"]
+[ext_resource type="Texture2D" uid="uid://cxw0tuqpfaau2" path="res://sprites/atlas_textures/magic_texture.tres" id="2_a7q8j"]
+
+[resource]
+script = ExtResource("1_2tiq5")
+name = "magic"
+texture = ExtResource("2_a7q8j")

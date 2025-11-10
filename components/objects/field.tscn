@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://j32mivmmx20g"]
+
+[ext_resource type="PackedScene" uid="uid://bcb6kkiuoorgg" path="res://components/objects/object.tscn" id="1_dgeit"]
+
+[node name="Field" instance=ExtResource("1_dgeit")]
+object_group = "fields"
+
+[node name="SpriteSwayComponent" parent="." index="1"]
+hframes = 2
+vframes = 1
+region_rect = Rect2(656, 240, 32, 16)
+
+[node name="Hurtbox" parent="." index="5"]
+collision_layer = 4
+collision_mask = 8

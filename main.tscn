@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=4 uid="uid://ligv0eu1caek"]
+
+[ext_resource type="TileSet" uid="uid://qjs2f0marfih" path="res://tileset.tres" id="1_4bxd0"]
+[ext_resource type="FontFile" uid="uid://8oaou3538w2s" path="res://fonts/m3x6.ttf" id="1_svtq3"]
+[ext_resource type="PackedScene" uid="uid://ckugw5shr0n0f" path="res://ui/button.tscn" id="2_tjew7"]
+
+[node name="Main" type="Node"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -39.5
+offset_right = 20.0
+offset_bottom = -16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.945098, 0.498039, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.152941, 0.270588, 1)
+theme_override_colors/font_outline_color = Color(1, 0.521569, 0.388235, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("1_svtq3")
+text = "rts"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" parent="CanvasLayer" instance=ExtResource("2_tjew7")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAIAAQAAAArAAcAAAAJAAUAAAAtAAMAAAD3/wMAAAAtAAYAAAD4/wEAAAAtAAMAAAD5/wQAAAAsAAYAAAD2////AAAqAAcAAAAIAAAAAAAqAAgAAAAGAAIAAAAqAAgAAAAHAPz/AAApAAcAAAAGAPv/AAAqAAcAAAAJAAIAAAAqAAcAAAD4/wQAAAArAAcAAAD2/wEAAAArAAUAAAD4//z/AAAsAAQAAAD3////AAAsAAMAAAD2//7/AAAsAAQAAAD2/wIAAAAsAAUAAAAHAAIAAAAsAAUAAAAHAPv/AAAtAAUAAAAIAPz/AAAtAAQAAAAIAAUAAAArAAkAAAAHAAUAAAArAAkAAAAGAAUAAAApAAkAAAAHAAQAAAAqAAkAAAAGAAQAAAAqAAkAAAAFAAUAAAArAAkAAAD5/wUAAAArAAkAAAD4/wUAAAArAAkAAAD3/wUAAAArAAkAAAD3/wQAAAArAAkAAAD2/wQAAAAqAAkAAAD2/wUAAAArAAkAAAD2/wMAAAArAAkAAAD2/wAAAAArAAkAAAD3/wEAAAArAAkAAAD4//7/AAAqAAkAAAD3//7/AAArAAkAAAD3//3/AAAqAAkAAAD2//z/AAArAAkAAAD2//v/AAAqAAkAAAD3//v/AAApAAcAAAD2//r/AAArAAkAAAD3//r/AAAqAAkAAAD4//r/AAArAAkAAAD5//r/AAApAAkAAAACAPr/AAArAAkAAAADAPr/AAAqAAkAAAAEAPr/AAApAAkAAAAFAPr/AAArAAkAAAAGAPr/AAAqAAkAAAAHAPr/AAArAAkAAAAIAPr/AAArAAkAAAAJAPr/AAArAAkAAAAJAPv/AAApAAkAAAAIAPv/AAAqAAkAAAAJAP3/AAAqAAkAAAAJAP7/AAArAAkAAAAJAPz/AAAqAAkAAAAIAP3/AAArAAkAAAAGAP3/AAApAA4AAAAFAPz/AAArAAkAAAAGAPz/AAAqAAkAAAAIAP//AAArAAkAAAAHAP//AAAqAAkAAAAHAAAAAAArAAkAAAAJAP//AAAqAAkAAAAJAAAAAAArAAkAAAAJAAEAAAApAAkAAAAIAAEAAAArAAkAAAAIAAIAAAAqAAkAAAAHAAMAAAArAAkAAAAJAAMAAAAqAAkAAAAJAAQAAAArAAkAAAABAAUAAAArAAkAAAAAAAUAAAArAAkAAAD//wUAAAArAAkAAAD+/wUAAAAqAAkAAAD9/wUAAAArAAkAAAD+/wQAAAArAAkAAAD//wQAAAAqAAkAAAD+//r/AAAqAAkAAAD9//r/AAArAAkAAAD8//r/AAAqAAkAAAD7//r/AAArAAkAAAD6/wUAAAAqAAkAAAAAAAQAAAApAAkAAAD3/wIAAAApAAkAAAD2//3/AAApAAkAAAD3//z/AAApAAkAAAAIAAMAAAApAAkAAAAEAAQAAAAuAAoAAAADAAQAAAAuAAoAAAD7/wQAAAAqAAkAAAAAAPv/AAAtAAQAAAAIAP7/AAAqAA4AAAA=")
+tile_set = ExtResource("1_4bxd0")

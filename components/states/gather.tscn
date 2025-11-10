@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0d8f2nwgib0e"]
+
+[ext_resource type="PackedScene" uid="uid://yt8tbvk1oecq" path="res://components/states/state.tscn" id="1_2p3tu"]
+[ext_resource type="Script" path="res://scripts/gather.gd" id="2_8ycne"]
+
+[node name="Gather" instance=ExtResource("1_2p3tu")]
+script = ExtResource("2_8ycne")

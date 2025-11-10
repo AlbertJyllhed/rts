@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckugw5shr0n0f"]
+
+[ext_resource type="Script" path="res://scripts/button.gd" id="1_jq7kp"]
+[ext_resource type="FontFile" uid="uid://8oaou3538w2s" path="res://fonts/m3x6.ttf" id="2_0r7tr"]
+
+[node name="Button" type="Button"]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -10.5
+offset_right = 12.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.945098, 0.498039, 1)
+theme_override_colors/font_outline_color = Color(1, 0.521569, 0.388235, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/h_separation = 0
+theme_override_fonts/font = ExtResource("2_0r7tr")
+text = "button"
+flat = true
+script = ExtResource("1_jq7kp")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

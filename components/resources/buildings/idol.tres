@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingItem" load_steps=4 format=3 uid="uid://0yi5a0lu73mo"]
+
+[ext_resource type="Script" path="res://components/resources/building_item.gd" id="1_0wvrd"]
+[ext_resource type="PackedScene" uid="uid://dyes34ymrfvjn" path="res://components/objects/idol.tscn" id="1_d63yb"]
+[ext_resource type="Texture2D" uid="uid://chyjpb0n7ybik" path="res://sprites/atlas_textures/idol.tres" id="2_i8nlo"]
+
+[resource]
+script = ExtResource("1_0wvrd")
+scene = ExtResource("1_d63yb")
+cost = {
+"food": 10,
+"gold": 10,
+"stone": 0,
+"wood": 0
+}
+name = "Idol"
+texture = ExtResource("2_i8nlo")

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyes34ymrfvjn"]
+
+[ext_resource type="PackedScene" uid="uid://bcb6kkiuoorgg" path="res://components/objects/object.tscn" id="1_i2ykg"]
+[ext_resource type="Script" path="res://scripts/idol.gd" id="2_abces"]
+
+[node name="Idol" instance=ExtResource("1_i2ykg")]
+script = ExtResource("2_abces")
+object_group = "idols"
+
+[node name="SpriteSwayComponent" parent="." index="1"]
+hframes = 2
+vframes = 1
+region_rect = Rect2(656, 368, 32, 16)
+
+[node name="Timer" type="Timer" parent="." index="6"]
+wait_time = 30.0
+autostart = true
+
+[node name="Hurtbox" parent="." index="7"]
+collision_layer = 4
+collision_mask = 8
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

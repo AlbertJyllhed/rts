@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://besb5i1chh2ns"]
+
+[ext_resource type="Script" path="res://scripts/hurtbox.gd" id="1_djteu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1qa3t"]
+radius = 8.0
+
+[node name="Hurtbox" type="Area2D"]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_djteu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1qa3t")
+debug_color = Color(0, 0.650135, 0.110467, 0.42)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

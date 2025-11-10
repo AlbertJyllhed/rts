@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dx1lf872dokse"]
+
+[ext_resource type="PackedScene" uid="uid://yt8tbvk1oecq" path="res://components/states/state.tscn" id="1_40irt"]
+[ext_resource type="Script" path="res://scripts/wander.gd" id="2_fp6fe"]
+
+[node name="Wander" instance=ExtResource("1_40irt")]
+script = ExtResource("2_fp6fe")
+wander_range = 32.0
+min_wander_time = 1.0
+max_wander_time = 3.0

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingItem" load_steps=4 format=3 uid="uid://cd4xo1gomox3r"]
+
+[ext_resource type="PackedScene" uid="uid://bdq04ctqhmy4y" path="res://components/objects/fireplace.tscn" id="1_4t0wy"]
+[ext_resource type="Script" path="res://components/resources/building_item.gd" id="1_6tsrj"]
+[ext_resource type="Texture2D" uid="uid://btgh17m7rnkf2" path="res://sprites/atlas_textures/fireplace.tres" id="2_vp0ia"]
+
+[resource]
+script = ExtResource("1_6tsrj")
+scene = ExtResource("1_4t0wy")
+cost = {
+"food": 0,
+"gold": 0,
+"stone": 0,
+"wood": 10
+}
+name = "Fireplace"
+texture = ExtResource("2_vp0ia")

@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://ble1kxwgl3ja6"]
+
+[ext_resource type="PackedScene" uid="uid://yt8tbvk1oecq" path="res://components/states/state.tscn" id="1_20y24"]
+[ext_resource type="Script" path="res://scripts/idle.gd" id="2_k2yah"]
+
+[node name="Idle" instance=ExtResource("1_20y24")]
+script = ExtResource("2_k2yah")
+state_change_time = 2.0

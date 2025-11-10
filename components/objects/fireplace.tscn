@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdq04ctqhmy4y"]
+
+[ext_resource type="PackedScene" uid="uid://bcb6kkiuoorgg" path="res://components/objects/object.tscn" id="1_hakwo"]
+
+[node name="Fireplace" instance=ExtResource("1_hakwo")]
+object_group = "kitchens"
+
+[node name="SpriteSwayComponent" parent="." index="1"]
+hframes = 1
+vframes = 1
+region_rect = Rect2(704, 352, 16, 16)
+
+[node name="Hurtbox" parent="." index="5"]
+collision_layer = 4
+collision_mask = 8

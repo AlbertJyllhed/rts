@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://ce07mit3xwgnj"]
+
+[ext_resource type="Texture2D" uid="uid://cxw0tuqpfaau2" path="res://sprites/atlas_textures/magic_texture.tres" id="1_0g487"]
+[ext_resource type="Script" path="res://scripts/magic_pickup.gd" id="1_er7p1"]
+[ext_resource type="PackedScene" uid="uid://dwtxugtcu51y1" path="res://components/sprite_sway_component.tscn" id="1_xo04e"]
+
+[node name="MagicPickup" instance=ExtResource("1_xo04e")]
+texture = ExtResource("1_0g487")
+script = ExtResource("1_er7p1")
+resource = "magic"
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

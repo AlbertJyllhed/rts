@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingItem" load_steps=4 format=3 uid="uid://ov0r5widmw1h"]
+
+[ext_resource type="Script" path="res://components/resources/building_item.gd" id="1_2ggkb"]
+[ext_resource type="PackedScene" uid="uid://cuf4clfuwqc5m" path="res://components/units/unit.tscn" id="1_t70ad"]
+[ext_resource type="Texture2D" uid="uid://dkb3q3v1q2beo" path="res://sprites/atlas_textures/worker.tres" id="3_w3w3a"]
+
+[resource]
+script = ExtResource("1_2ggkb")
+scene = ExtResource("1_t70ad")
+cost = {
+"food": 25,
+"gold": 0,
+"stone": 0,
+"wood": 0
+}
+name = "Worker"
+texture = ExtResource("3_w3w3a")

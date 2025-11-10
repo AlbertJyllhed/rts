@@ -1,0 +1,699 @@
+[gd_scene load_steps=18 format=4 uid="uid://dyxlgnddblf24"]
+
+[ext_resource type="TileSet" uid="uid://qjs2f0marfih" path="res://tileset.tres" id="1_6rp62"]
+[ext_resource type="PackedScene" uid="uid://l6cnrkydpbtc" path="res://ui/cursor.tscn" id="1_8deps"]
+[ext_resource type="PackedScene" uid="uid://c7vpqnmow2ia6" path="res://managers/unit_manager.tscn" id="1_b8aho"]
+[ext_resource type="PackedScene" uid="uid://cb8a7o1grf48y" path="res://managers/resource_manager.tscn" id="1_cgf3g"]
+[ext_resource type="PackedScene" uid="uid://pjl2tu8vsawn" path="res://managers/priority_manager.tscn" id="1_cqk80"]
+[ext_resource type="PackedScene" uid="uid://c6um0bxsh11if" path="res://components/rts_camera.tscn" id="2_agk1s"]
+[ext_resource type="PackedScene" uid="uid://cgujb3p4in3pg" path="res://ui/priority_ui.tscn" id="2_cewqp"]
+[ext_resource type="PackedScene" uid="uid://cowsdkyt27acf" path="res://ui/resource_ui.tscn" id="2_je4fp"]
+[ext_resource type="PackedScene" uid="uid://yi873aa23f4h" path="res://managers/construction_manager.tscn" id="3_tdmih"]
+[ext_resource type="PackedScene" uid="uid://ddcfoxea7krpy" path="res://components/objects/house.tscn" id="5_ib26a"]
+[ext_resource type="PackedScene" uid="uid://di1x02vi4gjmb" path="res://ui/build_ui.tscn" id="5_ronms"]
+[ext_resource type="PackedScene" uid="uid://d2bbl688a2owh" path="res://ui/worker_limit_ui.tscn" id="6_6ux7v"]
+[ext_resource type="PackedScene" uid="uid://846r8qrfl34y" path="res://components/objects/rock.tscn" id="6_q01bg"]
+[ext_resource type="PackedScene" uid="uid://cdtwqd8lqy0l6" path="res://components/objects/gold.tscn" id="7_14pyg"]
+[ext_resource type="PackedScene" uid="uid://dneemus5v14tj" path="res://components/objects/tree.tscn" id="8_ywccb"]
+[ext_resource type="PackedScene" uid="uid://cuf4clfuwqc5m" path="res://components/units/unit.tscn" id="10_26oa8"]
+[ext_resource type="PackedScene" uid="uid://d08pey1fqimua" path="res://components/objects/grass.tscn" id="14_aj2f4"]
+
+[node name="Prehistoric" type="Node"]
+
+[node name="UnitManager" parent="." instance=ExtResource("1_b8aho")]
+
+[node name="ResourceManager" parent="." node_paths=PackedStringArray("tilemap") instance=ExtResource("1_cgf3g")]
+tilemap = NodePath("../TileMapLayer")
+
+[node name="PriorityManager" parent="." instance=ExtResource("1_cqk80")]
+
+[node name="ConstructionManager" parent="." node_paths=PackedStringArray("resource_manager") instance=ExtResource("3_tdmih")]
+resource_manager = NodePath("../ResourceManager")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." groups=["canvas_layer"]]
+
+[node name="ResourceUI" parent="CanvasLayer" instance=ExtResource("2_je4fp")]
+
+[node name="PriorityUI" parent="CanvasLayer" node_paths=PackedStringArray("priority_manager") instance=ExtResource("2_cewqp")]
+priority_manager = NodePath("../../PriorityManager")
+
+[node name="WorkerLimitUI" parent="CanvasLayer" instance=ExtResource("6_6ux7v")]
+
+[node name="BuildUI" parent="CanvasLayer" instance=ExtResource("5_ronms")]
+
+[node name="Cursor" parent="CanvasLayer" instance=ExtResource("1_8deps")]
+
+[node name="RTSCamera" parent="." instance=ExtResource("2_agk1s")]
+limit_left = -500
+limit_top = -350
+limit_right = 500
+limit_bottom = 350
+position_smoothing_speed = 10.0
+editor_draw_limits = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAA4AAAArAA0AAAD//w4AAAArAA0AAAD+/w4AAAArAA0AAAD9/w4AAAArAA0AAAD8/w4AAAArAA0AAAD7/w4AAAArAA0AAAD6/w4AAAArAA0AAAD5/w4AAAArAA0AAAD4/w4AAAArAA0AAAD3/w4AAAArAA0AAAD2/w4AAAArAA0AAAD2/w0AAAArAA0AAAD1/w0AAAArAA0AAAD0/w0AAAArAA0AAADz/w0AAAArAA0AAADz/wwAAAArAA0AAADy/wwAAAArAA0AAADy/wsAAAArAA0AAADx/wsAAAArAA0AAADv/woAAAArAA0AAADv/wkAAAArAA0AAADu/wkAAAArAA0AAADu/wgAAAArAA0AAADt/wgAAAArAA0AAADt/wcAAAArAA0AAADs/wcAAAArAA0AAADs/wYAAAArAA0AAADr/wYAAAArAA0AAADr/wUAAAArAA0AAADr/wQAAAArAA0AAADq/wQAAAArAA0AAADq/wMAAAArAA0AAADq/wIAAAArAA0AAADq/wEAAAArAA0AAADq////AAArAA0AAADq//7/AAArAA0AAADq//3/AAArAA0AAADr//3/AAArAA0AAADr//z/AAArAA0AAADr//v/AAArAA0AAADr//r/AAArAA0AAADq//r/AAArAA0AAADq//n/AAArAA0AAADq//j/AAArAA0AAADq//f/AAArAA0AAADr//f/AAArAA0AAADr//b/AAAqAA0AAADs//b/AAArAA0AAADs//X/AAArAA0AAADt//X/AAArAA0AAADt//T/AAArAA0AAADu//T/AAArAA0AAADv//P/AAArAA0AAADv//L/AAArAA0AAADw//L/AAArAA0AAADx//L/AAArAA0AAADy//L/AAArAA0AAADz//L/AAArAA0AAAD0//H/AAArAA0AAAD1//H/AAArAA0AAAD2//H/AAArAA0AAAD3//H/AAArAA0AAAD4//H/AAArAA0AAAD5//H/AAArAA0AAAD7//H/AAArAA0AAAD8//H/AAArAA0AAAD8//D/AAArAA0AAAD9//D/AAArAA0AAAD+//D/AAArAA0AAAD///D/AAArAA0AAAAAAPD/AAArAA0AAAABAPD/AAArAA0AAAACAPD/AAArAA0AAAADAPD/AAArAA0AAAAEAPD/AAArAA0AAAAFAPD/AAArAA0AAAAGAPD/AAArAA0AAAAHAPD/AAArAA0AAAAIAPD/AAArAA0AAAAJAPD/AAArAA0AAAAKAPD/AAArAA0AAAALAPD/AAArAA0AAAAMAPD/AAArAA0AAAANAPD/AAArAA0AAAAOAPD/AAArAA0AAAAPAPD/AAArAA0AAAAPAPH/AAArAA0AAAAQAPH/AAArAA0AAAARAPH/AAArAA0AAAATAPH/AAArAA0AAAATAPL/AAArAA0AAAAUAPL/AAArAA0AAAAVAPP/AAArAA0AAAAWAPP/AAArAA0AAAAWAPT/AAArAA0AAAAXAPT/AAArAA0AAAAXAPX/AAArAA0AAAAXAPb/AAArAA0AAAAXAPj/AAArAA0AAAAYAPj/AAArAA0AAAAYAPn/AAArAA0AAAAYAPr/AAArAA0AAAAYAPv/AAArAA0AAAAYAPz/AAArAA0AAAAYAP3/AAArAA0AAAAXAP3/AAArAA0AAAAYAP7/AAArAA0AAAAYAP//AAArAA0AAAAYAAAAAAArAA0AAAAYAAEAAAArAA0AAAAZAAEAAAArAA0AAAAZAAIAAAArAA0AAAAZAAMAAAArAA0AAAAZAAQAAAArAA0AAAAZAAUAAAArAA0AAAAaAAUAAAArAA0AAAAaAAYAAAArAA0AAAAaAAcAAAArAA0AAAAaAAgAAAArAA0AAAAZAAgAAAArAA0AAAAZAAkAAAArAA0AAAAZAAoAAAArAA0AAAAYAAoAAAArAA0AAAAYAAsAAAAqAA0AAAAXAAsAAAArAA0AAAAWAAsAAAArAA0AAAAVAAsAAAArAA0AAAAVAAwAAAArAA0AAAATAAwAAAArAA0AAAASAAwAAAArAA0AAAARAAwAAAArAA0AAAAQAAwAAAArAA0AAAAPAAwAAAArAA0AAAAOAAwAAAArAA0AAAANAAwAAAArAA0AAAAMAAwAAAArAA0AAAALAAwAAAArAA0AAAALAA0AAAArAA0AAAAKAA0AAAArAA0AAAAJAA0AAAArAA0AAAAIAA4AAAArAA0AAAAHAA4AAAArAA0AAAAFAA4AAAArAA0AAAAEAA4AAAArAA0AAAADAA4AAAArAA0AAAACAA0AAAArAA0AAAABAA0AAAArAA0AAAAAAA0AAAArAA0AAAD//w0AAAArAA0AAAD+/w0AAAArAA0AAAD9/w0AAAArAA0AAAD8/w0AAAArAA0AAAACAA4AAAArAA0AAAABAA4AAAArAA0AAAABAA8AAAArAA0AAAAAAA8AAAArAA0AAAD//w8AAAArAA0AAAD+/w8AAAArAA0AAAD9/w8AAAArAA0AAAD8/w8AAAApAA0AAAD6/w8AAAApAA0AAAD5/w8AAAApAA0AAAD3/w8AAAApAA0AAAD3/xAAAAApAA0AAAD4/xAAAAApAA0AAAD6/xEAAAApAA0AAAD8/xEAAAApAA0AAAD9/xEAAAApAA0AAAD+/xEAAAApAA0AAAD//xEAAAApAA0AAAAAABEAAAApAA0AAAABABEAAAApAA0AAAACABEAAAApAA0AAAADABEAAAApAA0AAAAEABEAAAApAA0AAAAFABEAAAApAA0AAAAGABEAAAApAA0AAAAGABAAAAApAA0AAAAFABAAAAAqAA0AAAAEABAAAAAqAA0AAAADABAAAAApAA0AAAACAA8AAAArAA0AAAAAABAAAAArAA0AAAD//xAAAAArAA0AAAD+/xAAAAApAA0AAAD9/xAAAAAqAA0AAAD8/xAAAAApAA0AAAD6/xAAAAApAA0AAAABABAAAAArAA0AAAACABAAAAArAA0AAAADAA8AAAArAA0AAAAEAA8AAAApAA0AAAAFAA8AAAAqAA0AAAAGAA8AAAAqAA0AAAAIAA8AAAApAA0AAAAJAA8AAAApAA0AAAAKAA8AAAArAA0AAAALAA8AAAArAA0AAAAMAA8AAAArAA0AAAANAA8AAAApAA0AAAAOAA8AAAApAA0AAAALABAAAAApAA0AAAAKABAAAAApAA0AAAAJABAAAAApAA0AAAAIABAAAAApAA0AAAAGAA4AAAArAA0AAAAHABAAAAApAA0AAAAMAA4AAAArAA0AAAANAA4AAAArAA0AAAAOAA4AAAApAA0AAAAPAA4AAAApAA0AAAAQAA0AAAArAA0AAAAPAA0AAAArAA0AAAAOAA0AAAArAA0AAAANAA0AAAArAA0AAAARAA0AAAArAA0AAAASAA0AAAArAA0AAAATAA0AAAArAA0AAAAUAA0AAAArAA0AAAAVAA0AAAArAA0AAAAWAA0AAAArAA0AAAAUAA4AAAArAA0AAAATAA4AAAArAA0AAAASAA4AAAArAA0AAAARAA4AAAAqAA0AAAARAA8AAAApAA0AAAAQAA8AAAApAA0AAAAPAA8AAAApAA0AAAASAA8AAAApAA0AAAATAA8AAAArAA0AAAAUAA8AAAApAA0AAAAVAA8AAAApAA0AAAAVABAAAAApAA0AAAAUABAAAAApAA0AAAATABAAAAApAA0AAAASABAAAAApAA0AAAAQABEAAAApAA0AAAAPABEAAAApAA0AAAAOABAAAAApAA0AAAANABAAAAApAA0AAAAMABAAAAApAA0AAAD2/w8AAAApAA0AAAD0/w8AAAApAA0AAADz/w8AAAApAA0AAADz/w4AAAArAA0AAAD0/w4AAAApAA0AAADy/w4AAAArAA0AAADx/w4AAAApAA0AAADx/w0AAAApAA0AAADw/w0AAAArAA0AAADw/wwAAAApAA0AAADv/wsAAAApAA0AAADu/wsAAAApAA0AAADu/woAAAApAA0AAADt/woAAAApAA0AAADs/wkAAAArAA0AAADr/wgAAAApAA0AAADr/wcAAAArAA0AAADq/wcAAAApAA0AAADq/wYAAAArAA0AAADp/wYAAAApAA0AAADp/wUAAAApAA0AAADp/wcAAAApAA0AAADq/wgAAAApAA0AAADq/wkAAAApAA0AAADr/wkAAAApAA0AAADr/woAAAApAA0AAADr/wsAAAApAA0AAADs/wsAAAApAA0AAADs/wwAAAApAA0AAADs/w0AAAApAA0AAADt/w4AAAApAA0AAADt/w8AAAApAA0AAADu/w8AAAApAA0AAADv/w8AAAApAA0AAADv/w4AAAApAA0AAADu/w0AAAApAA0AAADu/wwAAAApAA0AAADt/wwAAAApAA0AAADs/woAAAApAA0AAADv/w0AAAApAA0AAADw/w4AAAApAA0AAADx/w8AAAApAA0AAADy/w8AAAApAA0AAADp/wQAAAApAA0AAADp/wMAAAAqAA0AAADp/wIAAAAqAA0AAADp/wAAAAArAA0AAADp////AAArAA0AAADq/wAAAAArAA0AAADo/wAAAAApAA0AAADo/wEAAAApAA0AAADo/wIAAAApAA0AAADn/wEAAAApAA0AAADn/wAAAAApAA0AAADn////AAApAA0AAADn//7/AAApAA0AAADn//3/AAApAA0AAADn//z/AAApAA0AAADo//3/AAApAA0AAADo////AAAqAA0AAADo/wMAAAAqAA0AAADo/wQAAAApAA0AAADn/wQAAAApAA0AAADn/wMAAAApAA0AAADp//7/AAArAA0AAADp//3/AAArAA0AAADp//z/AAAqAA0AAADp//v/AAApAA0AAADq//v/AAAqAA0AAADo//z/AAApAA0AAADo//v/AAApAA0AAADo//r/AAApAA0AAADo//n/AAApAA0AAADo//j/AAApAA0AAADp//j/AAApAA0AAADp//f/AAApAA0AAADp//n/AAAqAA0AAADp//r/AAApAA0AAADq//b/AAApAA0AAADq//X/AAApAA0AAADr//T/AAArAA0AAADs//P/AAArAA0AAADt//P/AAApAA0AAADt//L/AAApAA0AAADu//H/AAApAA0AAADu//L/AAApAA0AAADs//T/AAArAA0AAADr//X/AAArAA0AAADq//T/AAApAA0AAADq//P/AAApAA0AAADp//P/AAApAA0AAADp//T/AAApAA0AAADp//X/AAApAA0AAADo//X/AAApAA0AAADr//P/AAApAA0AAADr//L/AAApAA0AAADs//L/AAApAA0AAADt//D/AAApAA0AAADt/+//AAApAA0AAADu/+//AAApAA0AAADv/+//AAApAA0AAADv//D/AAApAA0AAADw//D/AAApAA0AAADx//H/AAApAA0AAADy//H/AAArAA0AAADz//H/AAArAA0AAADx//D/AAApAA0AAADx/+//AAApAA0AAADy/+//AAApAA0AAADz/+//AAApAA0AAAD0/+//AAApAA0AAAD1/+//AAArAA0AAAD2/+//AAApAA0AAAD3/+//AAAqAA0AAAD4/+//AAApAA0AAAD6/+//AAApAA0AAAD7/+//AAArAA0AAADy//D/AAArAA0AAADz//D/AAArAA0AAAD0//D/AAArAA0AAAD1//D/AAApAA0AAAD2//D/AAApAA0AAAD4//D/AAAqAA0AAAD5//D/AAApAA0AAAD6//D/AAArAA0AAAD9/+//AAApAA0AAAD//+7/AAApAA0AAAAAAO7/AAApAA0AAAABAO7/AAAqAA0AAAACAO7/AAArAA0AAAD9/+7/AAApAA0AAAD7/+7/AAApAA0AAAD6/+7/AAApAA0AAAD5/+7/AAApAA0AAAD4/+7/AAApAA0AAAD3/+7/AAApAA0AAAD2/+7/AAApAA0AAAD1/+7/AAApAA0AAAD+/+//AAApAA0AAAD//+//AAApAA0AAAABAO//AAAqAA0AAAACAO//AAArAA0AAAADAO//AAArAA0AAAAEAO//AAArAA0AAAAFAO//AAAqAA0AAAAHAO//AAApAA0AAAAJAO//AAArAA0AAAAKAO//AAArAA0AAAALAO//AAArAA0AAAAMAO//AAArAA0AAAANAO//AAAqAA0AAAAOAO//AAApAA0AAAAPAO7/AAApAA0AAAAOAO7/AAApAA0AAAANAO7/AAApAA0AAAAMAO7/AAApAA0AAAALAO7/AAApAA0AAAAKAO7/AAApAA0AAAAJAO7/AAApAA0AAAAIAO7/AAApAA0AAAAGAO7/AAApAA0AAAAFAO3/AAApAA0AAAAEAO3/AAApAA0AAAADAO3/AAApAA0AAAACAO3/AAArAA0AAAABAO3/AAApAA0AAAAAAO3/AAApAA0AAAD0/+7/AAApAA0AAAAEAO7/AAArAA0AAAAFAO7/AAApAA0AAAAQAO//AAApAA0AAAARAO//AAApAA0AAAASAO//AAApAA0AAAASAPD/AAArAA0AAAATAPD/AAArAA0AAAAUAPD/AAAqAA0AAAARAPD/AAAqAA0AAAAQAPD/AAApAA0AAAATAO//AAApAA0AAAAUAO//AAApAA0AAAAVAPD/AAApAA0AAAAWAPD/AAApAA0AAAAXAPD/AAApAA0AAAAXAPH/AAApAA0AAAAYAPH/AAApAA0AAAAYAPL/AAApAA0AAAAZAPL/AAApAA0AAAAZAPP/AAApAA0AAAAYAPP/AAAqAA0AAAAXAPP/AAArAA0AAAAWAPL/AAArAA0AAAAVAPL/AAArAA0AAAAVAPH/AAArAA0AAAAUAPH/AAArAA0AAAAXAPL/AAArAA0AAAAYAPT/AAApAA0AAAAZAPT/AAApAA0AAAAZAPb/AAApAA0AAAAaAPb/AAApAA0AAAAYAPX/AAApAA0AAAAYAPb/AAApAA0AAAAZAPf/AAApAA0AAAAZAPj/AAApAA0AAAAZAPn/AAAqAA0AAAAaAPr/AAApAA0AAAAaAPv/AAApAA0AAAAbAPv/AAApAA0AAAAbAP7/AAApAA0AAAAbAP3/AAApAA0AAAAaAP3/AAApAA0AAAAaAPz/AAApAA0AAAAaAPn/AAApAA0AAAAaAPj/AAApAA0AAAAZAPr/AAAqAA0AAAAZAPv/AAArAA0AAAAZAPz/AAArAA0AAAAZAP3/AAArAA0AAAAZAP7/AAArAA0AAAAZAP//AAArAA0AAAAZAAAAAAAqAA0AAAAaAAAAAAApAA0AAAAbAAEAAAApAA0AAAAbAAAAAAApAA0AAAAbAP//AAApAA0AAAAaAP7/AAArAA0AAAAaAP//AAAqAA0AAAAbAAIAAAApAA0AAAAbAAMAAAApAA0AAAAbAAQAAAApAA0AAAAaAAIAAAApAA0AAAAaAAEAAAAqAA0AAAAcAAMAAAApAA0AAAAcAAUAAAApAA0AAAAcAAYAAAApAA0AAAAcAAcAAAApAA0AAAAbAAcAAAApAA0AAAAbAAgAAAApAA0AAAAbAAkAAAApAA0AAAAbAAYAAAApAA0AAAAbAAoAAAApAA0AAAAaAAsAAAApAA0AAAAZAAwAAAApAA0AAAAZAA0AAAApAA0AAAAYAA0AAAApAA0AAAAYAA4AAAApAA0AAAAXAA4AAAApAA0AAAAWAA4AAAApAA0AAAAXAA0AAAApAA0AAAAXAAwAAAAqAA0AAAAYAAwAAAAqAA0AAAAbAAwAAAApAA0AAAAbAAsAAAApAA0AAAAcAAsAAAApAA0AAAAZAAsAAAApAA0AAAAaAAoAAAApAA0AAAAYAPf/AAAqAA0AAAAPAO//AAApAA0AAAAIAO//AAApAA0AAAAGAO//AAApAA0AAAADAO7/AAArAA0AAAD8/+//AAApAA0AAAD6//H/AAArAA0AAAD7//D/AAArAA0AAADq//z/AAArAA0AAADo//7/AAApAA0AAADq/wUAAAAqAA0AAADp/wEAAAApAA0AAADs/wgAAAArAA0AAADt/wkAAAAqAA0AAADw/wsAAAAqAA0AAADx/wwAAAArAA0AAADy/w0AAAArAA0AAAD1/w4AAAAqAA0AAAD4/w8AAAApAA0AAAD1/w8AAAApAA0AAAD7/w8AAAArAA0AAAD7/xAAAAApAA0AAAAHAA8AAAApAA0AAAAJAA4AAAApAA0AAAAKAA4AAAApAA0AAAALAA4AAAArAA0AAAAMAA0AAAArAA0AAAAQAA4AAAAqAA0AAAAVAA4AAAAqAA0AAAAWAAwAAAArAA0AAAAUAAwAAAArAA0AAAAUAAsAAAArAA0AAAAaAAkAAAAqAA0AAAAbAAUAAAApAA0AAAAaAAQAAAAqAA0AAAAaAAMAAAArAA0AAAAWAPH/AAArAA0AAAASAPH/AAArAA0AAADu//P/AAAqAA0AAADw//H/AAAqAA0AAADv//H/AAAqAA0AAADu//D/AAAqAA0AAAD3//D/AAAqAA0AAAD5/+//AAAqAA0AAAAAAO//AAAqAA0AAAAPABAAAAAqAA0AAADv/wwAAAAqAA0AAADt/wsAAAAqAA0AAAD2/wIAAAArAAkAAAD2/wMAAAArAAkAAAD2/wUAAAArAAkAAAD3/wIAAAArAAkAAAD3/wMAAAArAAkAAAD3/wQAAAArAAkAAAD3/wUAAAArAAkAAAD4/wIAAAArAAkAAAD4/wMAAAArAAkAAAD4/wQAAAArAAkAAAD4/wUAAAArAAkAAAD5/wIAAAArAAkAAAD5/wMAAAArAA4AAAD5/wQAAAArAAkAAAD5/wUAAAArAAkAAAD3/wAAAAArAAkAAAD3/wEAAAArAAkAAAD4/wAAAAArAAkAAAD4/wEAAAArAAkAAAD5/wEAAAArAAkAAAD6/wEAAAApAAkAAAD6/wIAAAArAAkAAAD6/wMAAAArAAkAAAD6/wQAAAArAAkAAAD0/wQAAAArAAkAAAD0/wUAAAArAAkAAAD0/wYAAAArAAkAAAD0/wcAAAArAAkAAAD1/wUAAAArAAkAAAD1/wYAAAAsAA4AAAD1/wcAAAArAAkAAAD1/wgAAAArAAkAAAD2/wYAAAArAAkAAAD2/wcAAAApABoAAAD2/wgAAAArAAkAAAD3/wYAAAArAAkAAAD3/wcAAAArAAkAAAD3/wgAAAArAAkAAAD4/wgAAAArAAkAAAD5/wgAAAArAAkAAAD2/woAAAArAAkAAAD3/wkAAAArAAkAAAD3/woAAAArAAkAAAD4/wkAAAArAAkAAAD4/woAAAArAAkAAAD5/wkAAAArAAkAAAAKAAAAAAArAAkAAAAKAAEAAAAsAA4AAAAKAAIAAAArAAkAAAALAAAAAAApAAkAAAALAAEAAAArAAkAAAALAAIAAAArAAkAAAALAAMAAAArAAkAAAAMAAAAAAArAAkAAAAMAAEAAAArAAkAAAAMAAIAAAAqABoAAAAMAAMAAAArAAkAAAANAAAAAAAsAA4AAAANAAEAAAArAAkAAAANAAIAAAArAAkAAAANAAMAAAArAAkAAAAOAAAAAAArAAkAAAAOAAEAAAArAAkAAAAOAAMAAAArAAkAAAAPAAAAAAArAAkAAAAPAAEAAAArAAkAAAAJAP3/AAArAAkAAAAJAAAAAAArAAkAAAAJAAEAAAArAAkAAAAKAP3/AAArAAkAAAAKAP7/AAArAAkAAAALAP3/AAArAAkAAAALAP7/AAArAAkAAAALAP//AAArAAkAAAAMAP3/AAArAAkAAAAMAP7/AAArAAkAAAAMAP//AAArAAkAAAANAP3/AAArAAkAAAANAP7/AAArAAkAAAANAP//AAArAAkAAAAPAAYAAAArAAkAAAAPAAcAAAArAAkAAAAPAAgAAAArAAkAAAAPAAkAAAArAAkAAAAQAAYAAAArAAkAAAAQAAcAAAArAAkAAAAQAAgAAAAqABoAAAAQAAkAAAArAAkAAAARAAYAAAArAAkAAAARAAcAAAArAA4AAAARAAgAAAArAAkAAAARAAkAAAArAAkAAAASAAcAAAArAAkAAAASAAgAAAArAAkAAAATAAcAAAArAAkAAAATAAgAAAArAAkAAAAUAAcAAAArAAkAAAAUAAgAAAArAAkAAAATAAkAAAArAAkAAAAUAAkAAAArAAkAAAAVAAgAAAArAAkAAAAVAAkAAAArAAkAAAAOAAUAAAArAAkAAAAOAAYAAAArAAkAAAAOAAcAAAArAAkAAAAOAAgAAAArAAkAAAAPAAUAAAArAAkAAAD///P/AAArAAkAAAD///T/AAArAAkAAAD///X/AAArAAkAAAAAAPP/AAArAAkAAAAAAPT/AAArAAkAAAAAAPX/AAArAAkAAAABAPP/AAArAAkAAAABAPT/AAAqABoAAAABAPX/AAArAAkAAAACAPT/AAArAAkAAAACAPX/AAArAAkAAAADAPP/AAArAAkAAAADAPT/AAArAAkAAAADAPX/AAArAAkAAAAEAPP/AAAtAA4AAAAEAPT/AAArAAkAAAAEAPX/AAArAAkAAAD8//T/AAArAAkAAAD8//X/AAArAAkAAAD9//T/AAArAAkAAAD9//X/AAArAAkAAAAAAPb/AAArAAkAAAABAPb/AAArAAkAAAACAPb/AAArAAkAAAADAPb/AAArAAkAAAADAPL/AAArAAkAAAAEAPL/AAArAAkAAAAFAPL/AAArAAkAAAAFAPP/AAArAAkAAAAGAPL/AAArAAkAAAAGAPP/AAArAAkAAAAGAPT/AAArAAkAAAAHAPL/AAArAAkAAAAHAPP/AAArAAkAAAAHAPT/AAArAAkAAADx//f/AAArAAkAAADx//j/AAArAAkAAADx//n/AAArAAkAAADx//r/AAArAAkAAADy//f/AAArAAkAAADy//j/AAAtAA4AAADy//n/AAArAAkAAADy//r/AAArAAkAAADz//f/AAArAAkAAADz//j/AAArAAkAAADz//n/AAArAAkAAADz//r/AAArAAkAAAD0//f/AAArAAkAAAD0//j/AAArAAkAAAD0//n/AAArAAkAAAD0//r/AAArAAkAAADv//j/AAArAAkAAADv//n/AAArAAkAAADv//r/AAApABoAAADv//v/AAArAAkAAADv//z/AAArAAkAAADw//j/AAArAAkAAADw//n/AAAtAA4AAADw//r/AAArAAkAAADw//v/AAArAAkAAADw//z/AAArAAkAAADx//v/AAArAAkAAADx//z/AAArAAkAAADz//z/AAArAAkAAADz//3/AAArAAkAAAD0//3/AAArAAkAAADs/wAAAAArAAkAAADs/wEAAAArAAkAAADs/wIAAAArAAkAAADs/wMAAAAsAA4AAADs/wQAAAArAAkAAADt/wAAAAArAAkAAADt/wEAAAArAAkAAADt/wIAAAApABoAAADt/wMAAAArAAkAAADt/wQAAAArAAkAAADu/wEAAAArAAkAAADu/wIAAAArAAkAAADu/wMAAAArAAkAAADv/wEAAAArAAkAAADv/wIAAAArAAkAAADv/wMAAAArAAkAAADw/wEAAAArAAkAAADw/wIAAAArAAkAAADw/wMAAAArAAkAAADt////AAArAAkAAADu//7/AAArAAkAAADu////AAArAAkAAADu/wAAAAArAAkAAADv//7/AAArAAkAAADv////AAArAAkAAAAOAPb/AAArAAkAAAAOAPf/AAArAAkAAAAOAPj/AAArAAkAAAAOAPn/AAArAAkAAAAOAPr/AAArAAkAAAAPAPb/AAArAAkAAAAPAPf/AAArAAkAAAAPAPj/AAArAAkAAAAPAPn/AAApAA4AAAAPAPr/AAArAAkAAAAQAPb/AAArAAkAAAAQAPf/AAArAAkAAAAQAPj/AAArAAkAAAAQAPn/AAArAAkAAAARAPb/AAArAAkAAAARAPf/AAApABoAAAARAPj/AAArAAkAAAARAPn/AAArAAkAAAARAPr/AAArAAkAAAASAPb/AAArAAkAAAASAPf/AAArAAkAAAASAPj/AAArAAkAAAASAPn/AAArAAkAAAASAPr/AAArAAkAAAATAPb/AAArAAkAAAATAPf/AAArAAkAAAATAPj/AAArAAkAAAATAPn/AAArAAkAAAATAPr/AAArAAkAAAARAPv/AAArAAkAAAARAPz/AAArAAkAAAASAPv/AAArAAkAAAASAPz/AAArAAkAAAATAPv/AAApABoAAAATAPz/AAArAAkAAAAUAPr/AAArAAkAAAAUAPv/AAArAAkAAAAUAPz/AAArAAkAAAAVAPr/AAArAAkAAAAVAPv/AAArAAkAAAAVAPz/AAArAAkAAAAUAPj/AAArAAkAAAAPAPX/AAArAAkAAAAQAPT/AAArAAkAAAAQAPX/AAArAA4AAAARAPT/AAArAAkAAAARAPX/AAArAAkAAAALAPj/AAArAA4AAAALAPn/AAArAAkAAAAMAPj/AAArAAkAAAAMAPn/AAArAAkAAAAKAPf/AAArAAkAAAAKAPj/AAArAAkAAAALAPf/AAArAAkAAAAUAAIAAAArAAkAAAAUAAMAAAArAAkAAAAUAAQAAAArAAkAAAAVAAIAAAArAAkAAAAVAAMAAAAqAA4AAAAVAAQAAAArAAkAAAAWAAIAAAArAAkAAAAWAAMAAAApABoAAAAWAAQAAAArAAkAAAAVAAEAAAArAAkAAAAWAAEAAAArAAkAAAAWAAUAAAArAAkAAAAXAAQAAAArAAkAAAAXAAUAAAArAAkAAAAXAAMAAAArAAkAAAAWAAcAAAArAAkAAAAOAP//AAArAAkAAAAKAPz/AAArAAkAAAALAPz/AAArAAkAAAAMAPz/AAArAAkAAAASAP3/AAArAAkAAAATAP3/AAArAAkAAAAUAP3/AAArAAkAAAASAPX/AAArAAkAAAAIAPP/AAArAAkAAAD8//b/AAArAAkAAAD7//z/AAArAAkAAAD7//3/AAArAAkAAAD8//z/AAArAAkAAAD8//3/AAArAAkAAAD9//z/AAArAAkAAAD9//3/AAArAAkAAAD+//z/AAArAAkAAAD+//3/AAArAAkAAAD///z/AAAqAAkAAAD///3/AAArAAkAAAD5//v/AAAqAAkAAAD5//z/AAArAAkAAAD6//v/AAArAAkAAAD6//z/AAArAAkAAAD7//v/AAArAAkAAAD8//v/AAArAAkAAAD9//v/AAArAAkAAAD6//3/AAArAAkAAAD8////AAArAA4AAAD8/wAAAAArAAkAAAD9////AAArAAkAAAD9/wAAAAArAAkAAAD+/wAAAAArAAkAAAD7////AAArAAkAAADy//v/AAArAAkAAAD1//j/AAArAAkAAAD1//n/AAArAAkAAADu//r/AAArAAkAAADu//v/AAArAAkAAADu//n/AAArAAkAAADx/wIAAAArAAkAAADr/wEAAAArAAkAAADr/wIAAAArAAkAAADr/wMAAAArAAkAAAAPAPT/AAApAAkAAAD+/wUAAAArAAkAAAD+/wYAAAArAAkAAAD+/wcAAAArAAkAAAD+/wgAAAArAAkAAAD//wUAAAArAAkAAAD//wYAAAArAAkAAAD//wcAAAApAAkAAAD//wgAAAArAAkAAAAAAAYAAAArAAkAAAAAAAcAAAApAA4AAAAAAAgAAAArAAkAAAABAAYAAAArAAkAAAABAAcAAAArAAkAAAABAAgAAAArAAkAAAACAAUAAAArAAkAAAACAAYAAAArAAkAAAACAAcAAAArAAkAAAADAAUAAAArAAkAAAADAAYAAAArAAkAAAADAAcAAAArAAkAAAAEAAUAAAApABoAAAAEAAYAAAArAAkAAAAEAAcAAAArAAkAAAAEAAgAAAArAAkAAAABAAQAAAArAAkAAAACAAMAAAArAAkAAAACAAQAAAArAAkAAAADAAMAAAArAAkAAAADAAQAAAArAAkAAAAEAAMAAAArAAkAAAAEAAQAAAArAAkAAAAFAAMAAAArAAkAAAAFAAQAAAArAAkAAAAFAAUAAAArAAkAAAAFAAYAAAArAAkAAAAGAAQAAAArAAkAAAAGAAUAAAArAAkAAAAAAAkAAAArAAkAAAABAAkAAAArAAkAAAACAAkAAAArAAkAAAADAAsAAAArAAkAAAADAAwAAAArAAkAAAAEAAsAAAArAAkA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AAAIAPf/AAAqAAkAAAAGAPj/AAAqAAkAAAAHAPj/AAApAAkAAAAIAPj/AAAqAAkAAAAGAPf/AAApAAkAAAAHAPn/AAAqAAkAAAAMAPT/AAAqAAkAAAANAPT/AAAqAAkAAAALAPP/AAAqAAkAAAAMAPP/AAApAAkAAAAHAPz/AAAqAAkAAAAGAP3/AAAqAAkAAAAHAAIAAAAqAAkAAAAMAAUAAAAqAAkAAAD8/wIAAAApAAkAAAD8/wMAAAAqAAkAAAD9/wIAAAAqAAkAAAD9/wMAAAApAAkAAAACAAwAAAAqAAkAAAABAAwAAAAqAAkAAADx/woAAAApAAkAAADw/wQAAAApAAkAAADs/wUAAAApAAkAAADt/wUAAAApAAkAAADr/wAAAAApAAkAAADr////AAApAAkAAADr//n/AAApAAkAAADs//f/AAApAAkAAADt//b/AAApAAkAAADu//X/AAApAAkAAADv//T/AAApAAkAAADw//P/AAApAAkAAAD5//T/AAApAAkAAAD5//X/AAApAAkAAAD4//n/AAApAAkAAAD7//7/AAApAAkAAAD6//7/AAApAAkAAADz//7/AAApAAkAAAD0//v/AAApAAkAAADz/wEAAAApAAkAAAD0/wIAAAApAAkAAADy/wgAAAApAAkAAADz/wgAAAApAAkAAAD0/woAAAApAAkAAAD8/woAAAApAAkAAAD9/wsAAAApAAkAAAD+/wsAAAApAAkAAAD9/woAAAApAAkAAAD5/wcAAAApAAkAAAD+/wkAAAApAAkAAAAFAAgAAAApAAkAAAAHAA0AAAApAAkAAAARAAsAAAApAAkAAAAQAAsAAAApAAkAAAAWAAkAAAApAAkAAAAVAAoAAAApAAkAAAAYAAQAAAApAAkAAAAYAAcAAAApAAkAAAAYAAgAAAApAAkAAAAXAAgAAAApAAkAAAASAAYAAAApAAkAAAATAAYAAAApAAkAAAATAAQAAAApAAkAAAALAAYAAAApAAkAAAAHAAEAAAApAAkAAAAGAPz/AAApAAkAAAAFAPz/AAApAAkAAAAEAAEAAAApAAkAAAAAAPL/AAApAAkAAAD///H/AAApAAkAAAAAAPH/AAApAAkAAAABAPH/AAApAAkAAAANAPH/AAApAAkAAAASAPL/AAApAAkAAAAWAPb/AAApAAkAAAAXAPn/AAApAAkAAAAWAPr/AAApAAkAAAAXAPr/AAApAAkAAAAXAAEAAAApAAkAAAAWAAAAAAApAAkAAAASAP//AAApAAkAAAABAAEAAAApAAkAAAD2//7/AAApAAkAAAD1////AAApAAkAAAD3//z/AAApAAkAAAD///n/AAApAAkAAAAKAPX/AAApAAkAAAARAAQAAAApAAkAAAAHAAoAAAApAAkAAAAIAAsAAAApAAkAAAAJAAoAAAApAAkAAAAIAAoAAAApAAkAAAALAAoAAAAqAAkAAAAJAPX/AAAqABoAAAANAPv/AAApABoAAAAMAAsAAAAqABoAAAD//woAAAApABoAAADy/wYAAAApABoAAADs////AAAqABoAAADt//f/AAApABoAAAD3//L/AAAqABoAAAD4//L/AAApABoAAAAFAPH/AAApABoAAAAHAPH/AAAqABoAAAADAAIAAAAqABoAAAATAP7/AAAqABoAAAD6//j/AAAtAA4AAAD1//7/AAAsAA4AAAAQAAoAAAAsAA4AAAAUAPf/AAArAA4AAAA=")
+tile_set = ExtResource("1_6rp62")
+
+[node name="BaseLayer" type="Node2D" parent="." groups=["base_layer"]]
+y_sort_enabled = true
+
+[node name="Unit" parent="BaseLayer" instance=ExtResource("10_26oa8")]
+position = Vector2(-8, 8)
+
+[node name="Tree" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-184, 24)
+
+[node name="Tree2" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-200, 8)
+
+[node name="Tree3" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-200, 40)
+
+[node name="Tree4" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-168, 40)
+
+[node name="Tree5" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-168, 24)
+
+[node name="Tree6" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-216, 56)
+
+[node name="Tree7" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-216, 72)
+
+[node name="Tree8" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-216, 24)
+
+[node name="Tree9" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-232, 8)
+
+[node name="Tree10" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-184, 8)
+
+[node name="Tree11" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(120, -88)
+
+[node name="Tree12" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(104, -104)
+
+[node name="Tree13" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(136, -104)
+
+[node name="Tree14" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(136, -88)
+
+[node name="Tree15" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(136, -56)
+
+[node name="Tree16" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(120, -40)
+
+[node name="Tree17" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(120, -72)
+
+[node name="Tree18" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(152, -88)
+
+[node name="Tree19" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(152, -72)
+
+[node name="Tree20" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(184, 88)
+
+[node name="Tree21" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(200, 104)
+
+[node name="Tree22" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(200, 72)
+
+[node name="Tree23" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(216, 72)
+
+[node name="Tree24" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(168, 104)
+
+[node name="Tree25" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(152, 104)
+
+[node name="Tree26" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(216, 88)
+
+[node name="Tree27" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(184, 136)
+
+[node name="Tree28" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(24, -120)
+
+[node name="Tree29" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(8, -104)
+
+[node name="Tree30" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-8, -120)
+
+[node name="Tree31" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-24, -120)
+
+[node name="Tree32" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(8, -136)
+
+[node name="Tree33" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(56, -136)
+
+[node name="Tree34" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(24, -136)
+
+[node name="Tree35" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-24, -88)
+
+[node name="Tree36" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-56, 72)
+
+[node name="Tree37" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-56, 88)
+
+[node name="Tree38" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-40, 72)
+
+[node name="Tree39" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-168, -152)
+
+[node name="Tree40" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-152, -136)
+
+[node name="Tree41" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-168, -136)
+
+[node name="Tree42" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-184, -120)
+
+[node name="Tree43" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-296, -104)
+
+[node name="Tree44" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-312, -88)
+
+[node name="Tree45" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-312, -72)
+
+[node name="Tree46" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-232, 152)
+
+[node name="Tree47" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-216, 168)
+
+[node name="Tree48" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-200, 184)
+
+[node name="Tree49" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-184, 152)
+
+[node name="Tree50" parent="BaseLayer" instance=ExtResource("8_ywccb")]
+position = Vector2(-216, 152)
+
+[node name="House" parent="BaseLayer" instance=ExtResource("5_ib26a")]
+position = Vector2(8, -8)
+
+[node name="Rock" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-136, -40)
+
+[node name="Rock2" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-168, -72)
+
+[node name="Rock3" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-120, -88)
+
+[node name="Rock4" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-136, -72)
+
+[node name="Rock5" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-88, -200)
+
+[node name="Rock6" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-72, -184)
+
+[node name="Rock7" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-40, -200)
+
+[node name="Rock8" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(232, -168)
+
+[node name="Rock9" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(216, -200)
+
+[node name="Rock10" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(200, -168)
+
+[node name="Rock11" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(232, -216)
+
+[node name="Rock12" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(280, -200)
+
+[node name="Rock13" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(264, 72)
+
+[node name="Rock14" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(248, 56)
+
+[node name="Rock15" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(280, 40)
+
+[node name="Rock16" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(280, 56)
+
+[node name="Rock17" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(296, 88)
+
+[node name="Rock18" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(104, 152)
+
+[node name="Rock19" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(72, 168)
+
+[node name="Rock20" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(56, 152)
+
+[node name="Rock21" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(40, 184)
+
+[node name="Rock22" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(88, 152)
+
+[node name="Rock23" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-72, 184)
+
+[node name="Rock24" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-88, 168)
+
+[node name="Rock25" parent="BaseLayer" instance=ExtResource("6_q01bg")]
+position = Vector2(-104, 216)
+
+[node name="Gold" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-120, 56)
+
+[node name="Gold2" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-136, 40)
+
+[node name="Gold3" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-120, 40)
+
+[node name="Gold4" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-56, -56)
+
+[node name="Gold5" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-72, -56)
+
+[node name="Gold6" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-248, -88)
+
+[node name="Gold7" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-232, -104)
+
+[node name="Gold8" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-280, 40)
+
+[node name="Gold9" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-296, 24)
+
+[node name="Gold10" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-120, 152)
+
+[node name="Gold11" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(56, 88)
+
+[node name="Gold12" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(72, 72)
+
+[node name="Gold13" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(56, 104)
+
+[node name="Gold14" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(184, -40)
+
+[node name="Gold15" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(200, -24)
+
+[node name="Gold16" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(248, 120)
+
+[node name="Gold17" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(296, 24)
+
+[node name="Gold18" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(296, -104)
+
+[node name="Gold19" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(280, -120)
+
+[node name="Gold20" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(296, -120)
+
+[node name="Gold21" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(264, -136)
+
+[node name="Gold22" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(104, -200)
+
+[node name="Gold23" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(40, -168)
+
+[node name="Gold24" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(24, -168)
+
+[node name="Gold25" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(-136, -184)
+
+[node name="Gold26" parent="BaseLayer" instance=ExtResource("7_14pyg")]
+position = Vector2(328, 136)
+
+[node name="Grass" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-104, -8)
+
+[node name="Grass2" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-120, -24)
+
+[node name="Grass3" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-152, -56)
+
+[node name="Grass4" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-136, -88)
+
+[node name="Grass5" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-56, -104)
+
+[node name="Grass6" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-56, -120)
+
+[node name="Grass7" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-40, -104)
+
+[node name="Grass8" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-88, -152)
+
+[node name="Grass9" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-88, -168)
+
+[node name="Grass10" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-8, -72)
+
+[node name="Grass11" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(8, -120)
+
+[node name="Grass12" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(72, -152)
+
+[node name="Grass13" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(24, -40)
+
+[node name="Grass14" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(40, -40)
+
+[node name="Grass15" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(24, -24)
+
+[node name="Grass16" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(40, 8)
+
+[node name="Grass17" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(88, 24)
+
+[node name="Grass18" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(120, -8)
+
+[node name="Grass19" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-8, 40)
+
+[node name="Grass20" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-24, 40)
+
+[node name="Grass21" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-24, 56)
+
+[node name="Grass22" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(136, 56)
+
+[node name="Grass23" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(248, -24)
+
+[node name="Grass24" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(264, -24)
+
+[node name="Grass25" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(264, -8)
+
+[node name="Grass26" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(344, -24)
+
+[node name="Grass27" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(360, -8)
+
+[node name="Grass28" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(184, -88)
+
+[node name="Grass29" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(200, -88)
+
+[node name="Grass30" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(200, -152)
+
+[node name="Grass31" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(184, -168)
+
+[node name="Grass32" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(328, -168)
+
+[node name="Grass33" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(344, -152)
+
+[node name="Grass34" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(248, -216)
+
+[node name="Grass35" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(264, -216)
+
+[node name="Grass36" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(168, -216)
+
+[node name="Grass37" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(184, -216)
+
+[node name="Grass38" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(168, -200)
+
+[node name="Grass39" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(136, -72)
+
+[node name="Grass40" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-72, -200)
+
+[node name="Grass41" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-168, -184)
+
+[node name="Grass42" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-152, -152)
+
+[node name="Grass43" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-184, -200)
+
+[node name="Grass44" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-248, -152)
+
+[node name="Grass45" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-264, -152)
+
+[node name="Grass46" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-296, -120)
+
+[node name="Grass47" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-296, -56)
+
+[node name="Grass48" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-296, -40)
+
+[node name="Grass49" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-280, -40)
+
+[node name="Grass50" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-280, 104)
+
+[node name="Grass51" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-264, 120)
+
+[node name="Grass52" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-232, 136)
+
+[node name="Grass53" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-200, 120)
+
+[node name="Grass54" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-200, 152)
+
+[node name="Grass55" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-168, 184)
+
+[node name="Grass56" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-120, 200)
+
+[node name="Grass57" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-104, 200)
+
+[node name="Grass58" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-88, 184)
+
+[node name="Grass59" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-72, 152)
+
+[node name="Grass60" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-88, 120)
+
+[node name="Grass61" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-72, 120)
+
+[node name="Grass62" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(-72, 88)
+
+[node name="Grass63" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(8, 184)
+
+[node name="Grass64" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(24, 184)
+
+[node name="Grass65" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(88, 168)
+
+[node name="Grass66" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(104, 184)
+
+[node name="Grass67" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(136, 200)
+
+[node name="Grass68" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(216, 168)
+
+[node name="Grass69" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(232, 168)
+
+[node name="Grass70" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(312, 168)
+
+[node name="Grass71" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(376, 104)
+
+[node name="Grass72" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(264, 56)
+
+[node name="Grass73" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(168, 88)
+
+[node name="Grass74" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(152, 152)
+
+[node name="Grass75" parent="BaseLayer" instance=ExtResource("14_aj2f4")]
+position = Vector2(136, 152)
+
+[connection signal="ready" from="BaseLayer/House" to="BaseLayer/House" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/House" to="BaseLayer/House" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock" to="BaseLayer/Rock" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock" to="BaseLayer/Rock" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock2" to="BaseLayer/Rock2" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock2" to="BaseLayer/Rock2" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock3" to="BaseLayer/Rock3" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock3" to="BaseLayer/Rock3" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock4" to="BaseLayer/Rock4" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock4" to="BaseLayer/Rock4" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock5" to="BaseLayer/Rock5" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock5" to="BaseLayer/Rock5" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock6" to="BaseLayer/Rock6" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock6" to="BaseLayer/Rock6" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock7" to="BaseLayer/Rock7" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock7" to="BaseLayer/Rock7" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock8" to="BaseLayer/Rock8" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock8" to="BaseLayer/Rock8" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock9" to="BaseLayer/Rock9" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock9" to="BaseLayer/Rock9" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock10" to="BaseLayer/Rock10" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock10" to="BaseLayer/Rock10" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock11" to="BaseLayer/Rock11" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock11" to="BaseLayer/Rock11" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock12" to="BaseLayer/Rock12" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock12" to="BaseLayer/Rock12" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock13" to="BaseLayer/Rock13" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock13" to="BaseLayer/Rock13" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock14" to="BaseLayer/Rock14" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock14" to="BaseLayer/Rock14" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock15" to="BaseLayer/Rock15" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock15" to="BaseLayer/Rock15" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock16" to="BaseLayer/Rock16" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock16" to="BaseLayer/Rock16" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock17" to="BaseLayer/Rock17" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock17" to="BaseLayer/Rock17" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock18" to="BaseLayer/Rock18" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock18" to="BaseLayer/Rock18" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock19" to="BaseLayer/Rock19" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock19" to="BaseLayer/Rock19" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock20" to="BaseLayer/Rock20" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock20" to="BaseLayer/Rock20" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock21" to="BaseLayer/Rock21" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock21" to="BaseLayer/Rock21" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock22" to="BaseLayer/Rock22" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock22" to="BaseLayer/Rock22" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock23" to="BaseLayer/Rock23" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock23" to="BaseLayer/Rock23" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock24" to="BaseLayer/Rock24" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock24" to="BaseLayer/Rock24" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Rock25" to="BaseLayer/Rock25" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Rock25" to="BaseLayer/Rock25" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold" to="BaseLayer/Gold" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold" to="BaseLayer/Gold" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold2" to="BaseLayer/Gold2" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold2" to="BaseLayer/Gold2" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold3" to="BaseLayer/Gold3" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold3" to="BaseLayer/Gold3" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold4" to="BaseLayer/Gold4" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold4" to="BaseLayer/Gold4" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold5" to="BaseLayer/Gold5" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold5" to="BaseLayer/Gold5" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold6" to="BaseLayer/Gold6" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold6" to="BaseLayer/Gold6" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold7" to="BaseLayer/Gold7" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold7" to="BaseLayer/Gold7" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold8" to="BaseLayer/Gold8" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold8" to="BaseLayer/Gold8" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold9" to="BaseLayer/Gold9" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold9" to="BaseLayer/Gold9" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold10" to="BaseLayer/Gold10" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold10" to="BaseLayer/Gold10" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold11" to="BaseLayer/Gold11" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold11" to="BaseLayer/Gold11" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold12" to="BaseLayer/Gold12" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold12" to="BaseLayer/Gold12" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold13" to="BaseLayer/Gold13" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold13" to="BaseLayer/Gold13" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold14" to="BaseLayer/Gold14" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold14" to="BaseLayer/Gold14" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold15" to="BaseLayer/Gold15" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold15" to="BaseLayer/Gold15" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold16" to="BaseLayer/Gold16" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold16" to="BaseLayer/Gold16" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold17" to="BaseLayer/Gold17" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold17" to="BaseLayer/Gold17" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold18" to="BaseLayer/Gold18" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold18" to="BaseLayer/Gold18" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold19" to="BaseLayer/Gold19" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold19" to="BaseLayer/Gold19" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold20" to="BaseLayer/Gold20" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold20" to="BaseLayer/Gold20" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold21" to="BaseLayer/Gold21" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold21" to="BaseLayer/Gold21" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold22" to="BaseLayer/Gold22" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold22" to="BaseLayer/Gold22" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold23" to="BaseLayer/Gold23" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold23" to="BaseLayer/Gold23" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold24" to="BaseLayer/Gold24" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold24" to="BaseLayer/Gold24" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold25" to="BaseLayer/Gold25" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold25" to="BaseLayer/Gold25" method="_on_tree_entered"]
+[connection signal="ready" from="BaseLayer/Gold26" to="BaseLayer/Gold26" method="_on_ready"]
+[connection signal="tree_entered" from="BaseLayer/Gold26" to="BaseLayer/Gold26" method="_on_tree_entered"]

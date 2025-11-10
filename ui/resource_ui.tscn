@@ -1,0 +1,33 @@
+[gd_scene load_steps=9 format=3 uid="uid://cowsdkyt27acf"]
+
+[ext_resource type="Texture2D" uid="uid://d0qrgfmi1frrb" path="res://sprites/The Roguelike 1-13-13.png" id="1_a5d3a"]
+[ext_resource type="Script" path="res://scripts/resource_ui.gd" id="2_7mapi"]
+[ext_resource type="Script" path="res://components/resources/item.gd" id="3_ifsrk"]
+[ext_resource type="Resource" uid="uid://buelcqokc3mnu" path="res://components/resources/wood.tres" id="4_feiaa"]
+[ext_resource type="Resource" uid="uid://cmjvaygdcu2r6" path="res://components/resources/stone.tres" id="5_rccm5"]
+[ext_resource type="Resource" uid="uid://rbqhniv4whjj" path="res://components/resources/gold.tres" id="6_yau1v"]
+[ext_resource type="Resource" uid="uid://bgucnmkimxgel" path="res://components/resources/food.tres" id="7_b6lw8"]
+[ext_resource type="Resource" uid="uid://dwvotlcr3fxi7" path="res://components/resources/magic.tres" id="8_bb7oh"]
+
+[node name="ResourceUI" type="NinePatchRect"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -64.0
+offset_right = 16.0
+offset_bottom = 64.0
+grow_vertical = 2
+texture = ExtResource("1_a5d3a")
+region_rect = Rect2(656, 0, 16, 16)
+script = ExtResource("2_7mapi")
+resources = Array[ExtResource("3_ifsrk")]([ExtResource("4_feiaa"), ExtResource("5_rccm5"), ExtResource("6_yau1v"), ExtResource("7_b6lw8"), ExtResource("8_bb7oh")])
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8

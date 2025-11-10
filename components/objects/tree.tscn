@@ -1,0 +1,18 @@
+[gd_scene load_steps=6 format=3 uid="uid://dneemus5v14tj"]
+
+[ext_resource type="PackedScene" uid="uid://bcb6kkiuoorgg" path="res://components/objects/object.tscn" id="1_xi6jc"]
+[ext_resource type="PackedScene" uid="uid://de1tq25bs0y0i" path="res://components/spawn_component.tscn" id="2_dbw52"]
+[ext_resource type="PackedScene" uid="uid://5bp86qic8wa7" path="res://components/pickup.tscn" id="3_6fe6d"]
+[ext_resource type="Resource" uid="uid://buelcqokc3mnu" path="res://components/resources/wood.tres" id="4_s0vil"]
+[ext_resource type="PackedScene" uid="uid://dmu4nddovxe8h" path="res://components/click_events/priority_click_event.tscn" id="5_my5y1"]
+
+[node name="Tree" instance=ExtResource("1_xi6jc")]
+
+[node name="SpawnComponent" parent="." index="0" node_paths=PackedStringArray("health_component") instance=ExtResource("2_dbw52")]
+health_component = NodePath("../HealthComponent")
+spawnables = Array[PackedScene]([ExtResource("3_6fe6d")])
+item = ExtResource("4_s0vil")
+min_spawn_amount = 15
+max_spawn_amount = 30
+
+[node name="PriorityClickEvent" parent="ClickHandlerComponent" index="0" instance=ExtResource("5_my5y1")]
